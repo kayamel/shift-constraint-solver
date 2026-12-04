@@ -1,0 +1,121 @@
+# shift-constraint-solver
+
+A weekly shift scheduler written in C# (.NET 8). It assigns Day and Night shifts for Monday through Sunday under a set of staffing rules. Most scheduling tools answer a rule conflict with a bare "no solution" error. This solver returns a valid schedule when one exists, and when none exists it returns a report naming the shift that could not be filled and, for each candidate, the rule that ruled them out.
+
+## Core Scheduling Rules
+
+The solver enforces four rules:
+
+1. **No double shift on the same day.** An employee cannot work both the Day and the Night shift on the same day.
+2. **Rest after a night shift.** An employee who works a Night shift cannot work the Day shift the next day.
+3. **Weekly shift limit.** Each employee has a maximum number of shifts per week.
+4. **Availability.** Each employee has a list of (day, shift) pairs they cannot work, such as approved leave.
+
+In addition, every shift has a required staff count. Each shift is filled with exactly that many people.
+
+## How It Works
+
+**Backtracking search.** Shifts are visited in order: Monday Day, Monday Night, Tuesday Day, and so on through Sunday Night. For each shift the solver collects the employees who pass all four rules, tries each combination of the required size (least-loaded employees first), and moves to the next shift. If a later shift cannot be filled, the last choice is undone and the next combination is tried.
+
+**Remaining capacity pruning.** Before expanding a shift, the solver sums every employee's remaining weekly shift allowance and compares it with the staff still required for the rest of the week. If the allowance is smaller, that branch cannot succeed and the search returns immediately instead of exploring it.
+
+**Explainable failure (`FailureReport`).** When the search is exhausted, the result carries a `FailureReport` instead of a schedule. During the search the solver keeps a snapshot of the furthest shift it reached and could not fill. The snapshot contains:
+
+- the day and shift (`Day`, `Shift`, and the readable `SlotName`, for example "Cuma Gece")
+- the required staff count (`Required`) and the names of employees still eligible (`Eligible`)
+- one `Rejection` per eliminated employee, with the rule that eliminated them (`Rejections`)
+- an optional `Note`, set when the branch was cut by capacity pruning and giving the remaining capacity and the demand it could not meet
+
+The report describes the search path that got furthest. Reasons that depend on earlier choices (weekly limit reached, same-day conflict, rest rule) reflect that path. Availability reasons and the fact that the shift cannot be filled do not depend on it.
+
+## Project Structure
+
+```
+shift-constraint-solver/
+  ShiftPlanner.sln
+  src/
+    ShiftPlanner.csproj
+    Models.cs          Employee, Shift, Rejection, FailureReport, SolveResult
+    ShiftSolver.cs     Backtracking solver with capacity pruning
+  tests/
+    ShiftSolverTests.cs   xUnit tests
+  demo/
+    Program.cs         Console app running two scenarios
+```
+
+- `src/` holds the solver and its models. It has no dependencies beyond the .NET 8 base library.
+- `tests/` covers valid schedules, rule enforcement, failure reports, edge cases (no employees, required staff larger than the team, same-day conflict) and a large infeasible input that must fail quickly.
+- `demo/` runs one feasible and one infeasible scenario and prints the results.
+
+## Getting Started
+
+Requires the .NET 8 SDK or later.
+
+```
+dotnet test
+dotnet run --project demo
+```
+
+`dotnet test` runs the xUnit tests. `dotnet run --project demo` prints both demo scenarios.
+
+The solver is called as:
+
+```csharp
+SolveResult result = ShiftSolver.Solve(employees, minStaff);
+
+if (result.Success)
+    // result.Schedule maps (day, shift) to the assigned employee names
+else
+    Console.WriteLine(result.Failure); // FailureReport
+```
+
+`minStaff` maps `(day, shift)` to the required count, with day 0 as Monday and 6 as Sunday. A missing entry means no staff are required for that shift.
+
+## Example Outputs
+
+The demo output is in Turkish, matching the employee names and rule messages in the reports.
+
+Scenario 1: a valid weekly schedule. Five employees, two on each Day shift and one on each Night shift.
+
+```
+Senaryo 1: Geçerli haftalık çizelge
+
+Gün        Gündüz              Gece        
+Pazartesi  Selin, Burak        Deniz       
+Salı       Kerem, Melih        Selin       
+Çarşamba   Burak, Deniz        Melih       
+Perşembe   Kerem, Selin        Burak       
+Cuma       Deniz, Kerem        Melih       
+Cumartesi  Burak, Deniz        Selin       
+Pazar      Kerem, Melih        Selin       
+
+Haftalık vardiya sayısı:
+  Selin   5 / 5
+  Burak   4 / 5
+  Deniz   4 / 5
+  Kerem   4 / 5
+  Melih   4 / 5
+```
+
+Scenario 2: Friday Day requires four people and Friday Night requires two. Selin and Burak are on leave for Friday Night, so at most one person remains free for it.
+
+```
+Senaryo 2: Cuma Gece vardiyası doldurulamıyor
+
+Cuma Gece doldurulamadı: 2 kişi gerekli, 1 uygun aday var.
+  Selin: izinli
+  Burak: izinli
+  Kerem: aynı gün Gündüz vardiyasına yazılı
+  Melih: aynı gün Gündüz vardiyasına yazılı
+```
+
+Selin and Burak are rejected for availability. Kerem and Melih are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
+
+## Current Limitations
+
+- Pruning checks only the total remaining shift capacity against the remaining required staff. It does not take availability or rest rules into account. An input that has enough total capacity but cannot be satisfied because of leave or rest constraints is still found infeasible only by exhausting the search, which can take exponential time on large inputs.
+- The failure report describes the furthest dead end found, not a minimal set of conflicting rules. Rejection reasons other than availability depend on earlier assignments on that path.
+- Each shift is filled with exactly the required number of staff, not "at least" that number.
+- Shift order of preference is fixed (least-loaded first). There is no fairness or preference optimisation.
+
+Copyright (c) 2026 Melisa Kaya. All rights reserved.
