@@ -11,11 +11,11 @@ Console.WriteLine();
 
 var team = new[]
 {
-    Emp("Selin", 5, (5, Shift.Day), (6, Shift.Day)),
-    Emp("Burak", 5, (0, Shift.Night)),
-    Emp("Deniz", 5),
-    Emp("Kerem", 5, (2, Shift.Day), (2, Shift.Night)),
-    Emp("Melih", 5),
+    Emp("Melisa", 5, (5, Shift.Day), (6, Shift.Day)),
+    Emp("Esra", 5, (0, Shift.Night)),
+    Emp("Zeynep", 5),
+    Emp("Ayşe", 5, (2, Shift.Day), (2, Shift.Night)),
+    Emp("Nisa", 5),
 };
 var weekly = new Dictionary<(int, Shift), int>();
 for (int d = 0; d < 7; d++) { weekly[(d, Shift.Day)] = 2; weekly[(d, Shift.Night)] = 1; }
@@ -43,14 +43,14 @@ Console.WriteLine();
 Console.WriteLine("Senaryo 2: Cuma Gece vardiyası doldurulamıyor");
 Console.WriteLine();
 
-// Cuma Gündüz 4 kişi gerektirir; Selin ve Burak Cuma Gece izinli. Gece için en fazla bir kişi kalır, 2 gerekir.
+// Cuma Gündüz 4 kişi gerektirir; Melisa ve Esra Cuma Gece izinli. Gece için en fazla bir kişi kalır, 2 gerekir.
 var team2 = new[]
 {
-    Emp("Selin", 5, (4, Shift.Night)),
-    Emp("Burak", 5, (4, Shift.Night)),
-    Emp("Deniz", 5),
-    Emp("Kerem", 5),
-    Emp("Melih", 5),
+    Emp("Melisa", 5, (4, Shift.Night)),
+    Emp("Esra", 5, (4, Shift.Night)),
+    Emp("Zeynep", 5),
+    Emp("Ayşe", 5),
+    Emp("Nisa", 5),
 };
 var tight = new Dictionary<(int, Shift), int>();
 for (int d = 0; d < 4; d++) tight[(d, Shift.Day)] = 2;

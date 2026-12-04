@@ -1,5 +1,7 @@
 # shift-constraint-solver
 
+[Türkçe Dokümantasyon](README.tr.md)
+
 A weekly shift scheduler written in C# (.NET 8). It assigns Day and Night shifts for Monday through Sunday under a set of staffing rules. Most scheduling tools answer a rule conflict with a bare "no solution" error. This solver returns a valid schedule when one exists, and when none exists it returns a report naming the shift that could not be filled and, for each candidate, the rule that ruled them out.
 
 ## Core Scheduling Rules
@@ -81,35 +83,35 @@ Scenario 1: a valid weekly schedule. Five employees, two on each Day shift and o
 Senaryo 1: Geçerli haftalık çizelge
 
 Gün        Gündüz              Gece        
-Pazartesi  Selin, Burak        Deniz       
-Salı       Kerem, Melih        Selin       
-Çarşamba   Burak, Deniz        Melih       
-Perşembe   Kerem, Selin        Burak       
-Cuma       Deniz, Kerem        Melih       
-Cumartesi  Burak, Deniz        Selin       
-Pazar      Kerem, Melih        Selin       
+Pazartesi  Melisa, Esra        Zeynep      
+Salı       Ayşe, Nisa          Melisa      
+Çarşamba   Esra, Zeynep        Nisa        
+Perşembe   Ayşe, Melisa        Esra        
+Cuma       Zeynep, Ayşe        Nisa        
+Cumartesi  Esra, Zeynep        Melisa      
+Pazar      Ayşe, Nisa          Melisa      
 
 Haftalık vardiya sayısı:
-  Selin   5 / 5
-  Burak   4 / 5
-  Deniz   4 / 5
-  Kerem   4 / 5
-  Melih   4 / 5
+  Melisa  5 / 5
+  Esra    4 / 5
+  Zeynep  4 / 5
+  Ayşe    4 / 5
+  Nisa    4 / 5
 ```
 
-Scenario 2: Friday Day requires four people and Friday Night requires two. Selin and Burak are on leave for Friday Night, so at most one person remains free for it.
+Scenario 2: Friday Day requires four people and Friday Night requires two. Melisa and Esra are on leave for Friday Night, so at most one person remains free for it.
 
 ```
 Senaryo 2: Cuma Gece vardiyası doldurulamıyor
 
 Cuma Gece doldurulamadı: 2 kişi gerekli, 1 uygun aday var.
-  Selin: izinli
-  Burak: izinli
-  Kerem: aynı gün Gündüz vardiyasına yazılı
-  Melih: aynı gün Gündüz vardiyasına yazılı
+  Melisa: izinli
+  Esra: izinli
+  Ayşe: aynı gün Gündüz vardiyasına yazılı
+  Nisa: aynı gün Gündüz vardiyasına yazılı
 ```
 
-Selin and Burak are rejected for availability. Kerem and Melih are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
+Melisa and Esra are rejected for availability. Ayşe and Nisa are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
 
 ## Current Limitations
 
