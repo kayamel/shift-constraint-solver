@@ -1,0 +1,69 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftPlanner", "src\ShiftPlanner.csproj", "{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftPlanner.Tests", "tests\ShiftPlanner.Tests.csproj", "{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShiftPlanner.Demo", "demo\ShiftPlanner.Demo.csproj", "{814348DF-0577-4398-B252-4BC1E47E8071}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|x64.Build.0 = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Debug|x86.Build.0 = Debug|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|x64.ActiveCfg = Release|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|x64.Build.0 = Release|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|x86.ActiveCfg = Release|Any CPU
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7}.Release|x86.Build.0 = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|x64.Build.0 = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Debug|x86.Build.0 = Debug|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|x64.ActiveCfg = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|x64.Build.0 = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|x86.ActiveCfg = Release|Any CPU
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928}.Release|x86.Build.0 = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|x64.Build.0 = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Debug|x86.Build.0 = Debug|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|Any CPU.Build.0 = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|x64.ActiveCfg = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|x64.Build.0 = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|x86.ActiveCfg = Release|Any CPU
+		{814348DF-0577-4398-B252-4BC1E47E8071}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8B44B4F6-0FCB-4DD2-A4B2-4AD9EA9244F7} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{19F8BE36-F689-45A7-89FB-EAFEC7ABC928} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{814348DF-0577-4398-B252-4BC1E47E8071} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+EndGlobal
