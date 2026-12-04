@@ -2,6 +2,8 @@
 
 [English Documentation](README.md)
 
+![Vardiya Kısıt Çözücü Demo Çıktısı](docs/demo_preview.png)
+
 C# (.NET 8) ile yazılmış haftalık bir vardiya planlayıcısıdır. Pazartesi'den Pazar'a Gündüz ve Gece vardiyalarını, belirlenen personel kuralları altında atar. Çoğu çizelgeleme aracı kural çakışmasında yalnızca "çözüm yok" hatası verir. Bu çözücü, çözüm varsa geçerli bir çizelge döndürür; yoksa hangi vardiyanın doldurulamadığını ve her adayın hangi kural nedeniyle elendiğini gösteren bir rapor döndürür.
 
 ## Temel Vardiya Kuralları

@@ -2,6 +2,8 @@
 
 [Türkçe Dokümantasyon](README.tr.md)
 
+![Shift Constraint Solver Demo Output](docs/demo_preview.png)
+
 A weekly shift scheduler written in C# (.NET 8). It assigns Day and Night shifts for Monday through Sunday under a set of staffing rules. Most scheduling tools answer a rule conflict with a bare "no solution" error. This solver returns a valid schedule when one exists, and when none exists it returns a report naming the shift that could not be filled and, for each candidate, the rule that ruled them out.
 
 ## Core Scheduling Rules
