@@ -30,31 +30,52 @@ public static class ShiftSolver
             return null;
         }
 
-        bool Fill(int s)
+        FailureReport Snapshot(int s, string? note)
         {
-            if (s == Slots) return true;
-
-            var eligible = new List<int>();
+            var eligible = new List<string>();
             var rejections = new List<Rejection>();
             for (int e = 0; e < employees.Count; e++)
             {
                 var reason = Reject(e, s);
-                if (reason == null) eligible.Add(e);
+                if (reason == null) eligible.Add(employees[e].Name);
                 else rejections.Add(new Rejection(employees[e].Name, reason));
             }
+            return new FailureReport(s / 2, (Shift)(s % 2), need[s], eligible, rejections, note);
+        }
 
-            if (eligible.Count < need[s])
+        // En ileri ulaşılan çıkmaz kaydedilir: rapor, denenen yollar arasında en çok ilerleyenin
+        // darboğazını gösterir. Nedenler o yoldaki önceki seçimlere bağlıdır.
+        bool Fail(int s, string? note)
+        {
+            if (s > deepestSlot)
             {
-                // En ileri ulaşılan çıkmaz kaydedilir: rapor, denenen yollar arasında
-                // en çok ilerleyenin darboğazını gösterir. Nedenler o yoldaki önceki seçimlere bağlıdır.
-                if (s > deepestSlot)
-                {
-                    deepestSlot = s;
-                    deepest = new FailureReport(s / 2, (Shift)(s % 2), need[s],
-                        eligible.Select(e => employees[e].Name).ToList(), rejections);
-                }
-                return false;
+                deepestSlot = s;
+                deepest = Snapshot(s, note);
             }
+            return false;
+        }
+
+        bool Fill(int s)
+        {
+            if (s == Slots) return true;
+
+            // Kapasite budaması: kalan toplam vardiya hakkı, kalan ihtiyacı karşılamıyorsa bu dalda çözüm yoktur.
+            // Raporlanan slot, birikimli ihtiyacın kapasiteyi ilk aştığı vardiyadır.
+            int capacity = 0;
+            for (int e = 0; e < employees.Count; e++) capacity += Math.Max(0, employees[e].MaxShifts - load[e]);
+            int demand = 0;
+            for (int t = s; t < Slots; t++)
+            {
+                demand += need[t];
+                if (demand > capacity)
+                    return Fail(t, $"Kapasite yetersiz: kalan toplam vardiya hakkı {capacity}, bu vardiyaya kadar gereken {demand}.");
+            }
+
+            var eligible = new List<int>();
+            for (int e = 0; e < employees.Count; e++)
+                if (Reject(e, s) == null) eligible.Add(e);
+
+            if (eligible.Count < need[s]) return Fail(s, null);
 
             // Az yüklü adaylar önce denenir; çözümü daha erken bulmayı sağlar.
             return Pick(s, eligible.OrderBy(e => load[e]).ToList(), 0, new List<int>());

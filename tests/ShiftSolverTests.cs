@@ -73,7 +73,25 @@ public class ShiftSolverTests
 
         Assert.False(result.Success);
         Assert.Equal(4, result.Failure!.Day);
-        Assert.Contains(new Rejection("Selin", "haftalık limit doldu"), result.Failure.Rejections);
+        Assert.Contains("Kapasite yetersiz", result.Failure.Note);
+    }
+
+    [Fact]
+    public void LargeInfeasibleCase_FailsFastWithReport()
+    {
+        // 12 personel x 3 vardiya = 36 hak; ihtiyaç 7 x (4 + 2) = 42.
+        var employees = Enumerable.Range(1, 12).Select(i => Emp($"P{i}", 3)).ToArray();
+        var need = new Dictionary<(int, Shift), int>();
+        for (int d = 0; d < 7; d++) { need[(d, Shift.Day)] = 4; need[(d, Shift.Night)] = 2; }
+
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var result = ShiftSolver.Solve(employees, need);
+        sw.Stop();
+
+        Assert.False(result.Success);
+        Assert.NotNull(result.Failure);
+        Assert.Contains("Kapasite yetersiz", result.Failure!.Note);
+        Assert.True(sw.ElapsedMilliseconds < 1000, $"süre: {sw.ElapsedMilliseconds} ms");
     }
 
     [Fact]

@@ -12,7 +12,8 @@ public record FailureReport(
     Shift Shift,
     int Required,
     IReadOnlyList<string> Eligible,
-    IReadOnlyList<Rejection> Rejections)
+    IReadOnlyList<Rejection> Rejections,
+    string? Note = null)
 {
     static readonly string[] DayNames = { "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar" };
 
@@ -20,6 +21,7 @@ public record FailureReport(
 
     public override string ToString() =>
         $"{SlotName} doldurulamadı: {Required} kişi gerekli, {Eligible.Count} uygun aday var." +
+        (Note == null ? "" : $"{Environment.NewLine}  {Note}") +
         string.Concat(Rejections.Select(r => $"{Environment.NewLine}  {r.Employee}: {r.Reason}"));
 }
 
