@@ -59,4 +59,24 @@ tight[(4, Shift.Night)] = 2;
 
 var fail = ShiftSolver.Solve(team2, tight);
 Console.WriteLine(fail.Success ? "Beklenmeyen: çözüm bulundu." : fail.Failure!.ToString());
+
+Console.WriteLine();
+Console.WriteLine("Senaryo 3: Geri izleme (backtracking)");
+Console.WriteLine();
+Console.WriteLine("Başlangıç: Pazartesi Gündüz 1 kişi, Pazartesi Gece 1 kişi gerekli.");
+Console.WriteLine("  Ayşe: Pazartesi Gündüz ve Gece uygun (aday listesinde ilk sırada).");
+Console.WriteLine("  Ece : yalnızca Pazartesi Gündüz uygun (Gece izinli).");
+Console.WriteLine("Çözücü önce Gündüz'e Ayşe'yi dener; Gece'ye kimse kalmaz, geri dönüp Ece'yi dener.");
+Console.WriteLine();
+
+var bt = ShiftSolver.Solve(
+    new[] { Emp("Ayşe", 5), Emp("Ece", 5, (0, Shift.Night)) },
+    new Dictionary<(int, Shift), int> { [(0, Shift.Day)] = 1, [(0, Shift.Night)] = 1 });
+if (!bt.Success)
+{
+    Console.WriteLine(bt.Failure);
+    return 1;
+}
+Console.WriteLine($"Pazartesi Gündüz -> {string.Join(", ", bt.Schedule![(0, Shift.Day)])}");
+Console.WriteLine($"Pazartesi Gece   -> {string.Join(", ", bt.Schedule[(0, Shift.Night)])}");
 return fail.Success ? 1 : 0;

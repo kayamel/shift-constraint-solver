@@ -155,6 +155,18 @@ public class ShiftSolverTests
     }
 
     [Fact]
+    public void Backtracks_WhenFirstCandidateLeavesNightUnfillable()
+    {
+        var result = ShiftSolver.Solve(
+            new[] { Emp("Ayşe", 5), Emp("Ece", 5, (0, Shift.Night)) },
+            Need((0, Shift.Day, 1), (0, Shift.Night, 1)));
+
+        Assert.True(result.Success);
+        Assert.Equal(new[] { "Ece" }, result.Schedule![(0, Shift.Day)]);
+        Assert.Equal(new[] { "Ayşe" }, result.Schedule[(0, Shift.Night)]);
+    }
+
+    [Fact]
     public void SameDayDayAndNight_IsBlocked()
     {
         var result = ShiftSolver.Solve(
