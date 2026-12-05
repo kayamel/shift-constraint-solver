@@ -4,7 +4,7 @@
 
 ![Vardiya Kısıt Çözücü Demo Çıktısı](docs/demo_preview.png)
 
-C# (.NET 8) ile yazılmış haftalık bir vardiya planlayıcısıdır. Pazartesi'den Pazar'a Gündüz ve Gece vardiyalarını, belirlenen personel kuralları altında atar. Çoğu çizelgeleme aracı kural çakışmasında yalnızca "çözüm yok" hatası verir. Bu çözücü, çözüm varsa geçerli bir çizelge döndürür; yoksa hangi vardiyanın doldurulamadığını ve her adayın hangi kural nedeniyle elendiğini gösteren bir rapor döndürür.
+C# (.NET 8) ile yazılmış haftalık bir vardiya planlayıcısıdır. Pazartesi'den Pazar'a Gündüz ve Gece vardiyalarını, belirlenen personel kuralları altında atar. Çoğu çizelgeleme aracı kural çakışmasında yalnızca "çözüm yok" hatası verir. Bu çözücü, çözüm varsa geçerli bir çizelge döndürür; yoksa kural bazlı bir eleme raporu döndürür: doldurulamayan vardiyayı ve en ileri giden arama yolunda her adayın hangi kural nedeniyle elendiğini listeler. Rapor elemeleri listeler; tek bir kök neden belirlediğini iddia etmez.
 
 ## Temel Vardiya Kuralları
 
@@ -110,6 +110,22 @@ Cuma Gece doldurulamadı: 2 kişi gerekli, 1 uygun aday var.
   Ayşe: aynı gün Gündüz vardiyasına yazılı
   Nisa: aynı gün Gündüz vardiyasına yazılı
 ```
+
+### Örnek Senaryo İzi
+
+Vardiya: Cuma Gece. Gereken: 2. Uygun aday: 1.
+
+```
+Atanan (2 kişiden 1'i):  Zeynep     dört kuralı da geçiyor
+Atanamayanlar:
+  Melisa            kural 4, müsaitlik: Cuma Gece izinli
+  Esra              kural 4, müsaitlik: Cuma Gece izinli
+  Ayşe              kural 1, aynı gün çift vardiya: Cuma Gündüz'e yazılı
+  Nisa              kural 1, aynı gün çift vardiya: Cuma Gündüz'e yazılı
+Sonuç: 2 pozisyon için 1 uygun aday var, Cuma Gece doldurulamaz.
+```
+
+Aynı kontroller kural 2'yi (gece vardiyasından sonra dinlenme) ve kural 3'ü (haftalık limit) de kapsar: Perşembe Gece çalışmış bir aday kural 2 altında, haftalık üst sınırına ulaşmış bir aday kural 3 altında listelenir. Çözücü kuralları sabit sırayla değerlendirir; aynı girdi her zaman aynı raporu üretir.
 
 Melisa ve Esra müsaitlik nedeniyle elenir. Ayşe ve Nisa, en ileri giden arama yolunda Cuma Gündüz vardiyasına zaten yazılı oldukları için elenir. Cuma Gündüz'e hangi iki kişinin yazılacağı arama sırasına bağlıdır, dolayısıyla bu iki isim değişebilir; Cuma Gece'nin dolmaması değişmez.
 

@@ -4,7 +4,7 @@
 
 ![Shift Constraint Solver Demo Output](docs/demo_preview.png)
 
-A weekly shift scheduler written in C# (.NET 8). It assigns Day and Night shifts for Monday through Sunday under a set of staffing rules. Most scheduling tools answer a rule conflict with a bare "no solution" error. This solver returns a valid schedule when one exists, and when none exists it returns a report naming the shift that could not be filled and, for each candidate, the rule that ruled them out.
+A weekly shift scheduler written in C# (.NET 8). It assigns Day and Night shifts for Monday through Sunday under a set of staffing rules. Most scheduling tools answer a rule conflict with a bare "no solution" error. This solver returns a valid schedule when one exists, and when none exists it returns a rule-based elimination report: the shift that could not be filled and, for each candidate, the rule that eliminated them on the search path that got furthest. The report lists eliminations. It does not claim to identify a single root cause.
 
 ## Core Scheduling Rules
 
@@ -112,6 +112,22 @@ Cuma Gece doldurulamadı: 2 kişi gerekli, 1 uygun aday var.
   Ayşe: aynı gün Gündüz vardiyasına yazılı
   Nisa: aynı gün Gündüz vardiyasına yazılı
 ```
+
+### Example Trace
+
+Shift: Friday Night. Required: 2. Eligible: 1.
+
+```
+Assigned (1 of 2):  Zeynep          passes all four rules
+Not assignable:
+  Melisa            rule 4, availability: on leave for Friday Night
+  Esra              rule 4, availability: on leave for Friday Night
+  Ayşe              rule 1, same-day double shift: already on Friday Day
+  Nisa              rule 1, same-day double shift: already on Friday Day
+Result: 1 eligible candidate for 2 positions, so Friday Night cannot be filled.
+```
+
+The same checks cover rule 2 (rest after a night shift) and rule 3 (weekly limit): a candidate who worked Thursday Night would be listed under rule 2, and one at their weekly maximum under rule 3. The solver evaluates the rules in a fixed order, so the same input always produces the same report.
 
 Melisa and Esra are rejected for availability. Ayşe and Nisa are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
 
