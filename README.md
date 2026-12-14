@@ -1,6 +1,6 @@
-﻿# shift-constraint-solver
+# shift-constraint-solver
 
-[TÃ¼rkÃ§e DokÃ¼mantasyon](README.tr.md)
+[Türkçe Dokümantasyon](README.tr.md)
 
 ![Shift Constraint Solver Demo Output](docs/demo_preview.png)
 
@@ -82,35 +82,35 @@ The demo output is in Turkish, matching the employee names and rule messages in 
 Scenario 1: a valid weekly schedule. Five employees, two on each Day shift and one on each Night shift.
 
 ```
-Senaryo 1: GeÃ§erli haftalÄ±k Ã§izelge
+Senaryo 1: Geçerli haftalık çizelge
 
-GÃ¼n        GÃ¼ndÃ¼z              Gece        
+Gün        Gündüz              Gece        
 Pazartesi  Melisa, Esra        Zeynep      
-SalÄ±       AyÅŸe, Nisa          Melisa      
-Ã‡arÅŸamba   Esra, Zeynep        Nisa        
-PerÅŸembe   AyÅŸe, Melisa        Esra        
-Cuma       Zeynep, AyÅŸe        Nisa        
+Salı       Ayşe, Nisa          Melisa      
+Çarşamba   Esra, Zeynep        Nisa        
+Perşembe   Ayşe, Melisa        Esra        
+Cuma       Zeynep, Ayşe        Nisa        
 Cumartesi  Esra, Zeynep        Melisa      
-Pazar      AyÅŸe, Nisa          Melisa      
+Pazar      Ayşe, Nisa          Melisa      
 
-HaftalÄ±k vardiya sayÄ±sÄ±:
+Haftalık vardiya sayısı:
   Melisa  5 / 5
   Esra    4 / 5
   Zeynep  4 / 5
-  AyÅŸe    4 / 5
+  Ayşe    4 / 5
   Nisa    4 / 5
 ```
 
 Scenario 2: Friday Day requires four people and Friday Night requires two. Melisa and Esra are on leave for Friday Night, so at most one person remains free for it.
 
 ```
-Senaryo 2: Cuma Gece vardiyasÄ± doldurulamÄ±yor
+Senaryo 2: Cuma Gece vardiyası doldurulamıyor
 
-Cuma Gece doldurulamadÄ±: 2 kiÅŸi gerekli, 1 uygun aday var.
+Cuma Gece doldurulamadı: 2 kişi gerekli, 1 uygun aday var.
   Melisa: izinli
   Esra: izinli
-  AyÅŸe: aynÄ± gÃ¼n GÃ¼ndÃ¼z vardiyasÄ±na yazÄ±lÄ±
-  Nisa: aynÄ± gÃ¼n GÃ¼ndÃ¼z vardiyasÄ±na yazÄ±lÄ±
+  Ayşe: aynı gün Gündüz vardiyasına yazılı
+  Nisa: aynı gün Gündüz vardiyasına yazılı
 ```
 
 ### Example Trace
@@ -122,14 +122,14 @@ Assigned (1 of 2):  Zeynep          passes all four rules
 Not assignable:
   Melisa            rule 4, availability: on leave for Friday Night
   Esra              rule 4, availability: on leave for Friday Night
-  AyÅŸe              rule 1, same-day double shift: already on Friday Day
+  Ayşe              rule 1, same-day double shift: already on Friday Day
   Nisa              rule 1, same-day double shift: already on Friday Day
 Result: 1 eligible candidate for 2 positions, so Friday Night cannot be filled.
 ```
 
 The same checks cover rule 2 (rest after a night shift) and rule 3 (weekly limit): a candidate who worked Thursday Night would be listed under rule 2, and one at their weekly maximum under rule 3. The solver evaluates the rules in a fixed order, so the same input always produces the same report.
 
-Melisa and Esra are rejected for availability. AyÅŸe and Nisa are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
+Melisa and Esra are rejected for availability. Ayşe and Nisa are rejected because, on the search path that got furthest, they were already assigned to the Friday Day shift. Which two people take Friday Day depends on the search order, so those two names can change; the failure of Friday Night does not.
 
 ## Current Limitations
 
